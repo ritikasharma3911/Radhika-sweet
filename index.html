@@ -540,6 +540,94 @@
   <script type="text/babel">
     const { useState, useEffect } = React;
 
+    // --- TRANSLATIONS ---
+    const translations = {
+      en: {
+        navHome: "Home", navMenu: "Menu", navGallery: "Gallery", navAbout: "About", navFranchise: "Franchise", navOrder: "Order Online", navContact: "Contact", navAdmin: "Admin",
+        heroPill: "Pure Desi Ghee • Daily Fresh", heroTitle: "Welcome to Radhika Sweets - Taste of Traditional Happiness",
+        typewriter1: "Pure desi ghee based homemade sweets.", typewriter2: "Fresh sweets prepared every single morning.", typewriter3: "Perfect for festivals, weddings & daily cravings.",
+        heroDesc: "Soft, rich and authentic Indian sweets — from Gulab Jamun and Kaju Katli to festive Motichoor Ladoo. Everything here, freshly prepared with love.",
+        viewMenu: "View Menu", orderOnline: "Order Online ⮟",
+        badge1: "Since 1998", badge2: "100% Pure Desi Ghee", badge3: "Same Day Delivery*",
+        heroNote: "Fresh batch prepared every morning — homemade taste, but a little extra special. Perfect for festivals, birthdays and small celebrations.",
+        menuTitle: "Our Menu", galleryTitle: "Gallery", gallerySubtitle: "Sweets, moments and celebrations — everything in one place.",
+        aboutTitle: "About Radhika Sweets", aboutSubtitle: "A little history, a lot of love and plenty of taste. This is the story of Radhika Sweets.",
+        aboutStory: "Radhika Sweets started in 1998 as a small shop. Today we are one of the city's most-loved sweet brands — but every batch is still made with homemade care.",
+        aboutFocus: "Our focus is on two things — quality and consistency. Pure desi ghee, premium dry fruits and generations-old recipes are our identity.",
+        aboutValues: "Our Values", value1: "100% pure desi ghee based sweets", value2: "Fresh batch prepared every morning", value3: "Custom gift hampers & corporate orders", value4: "Customer feedback taken seriously", value5: "Hygienic kitchen & trained staff",
+        franchiseTitle: "Franchise Opportunities", franchiseSubtitle: "Want to open a Radhika Sweets branch in your city? These details are for you.",
+        franchiseWhy: "Why Radhika Sweets Franchise?", franchisePoint1: "Established brand trust since 1998", franchisePoint2: "Standardised recipes & training support", franchisePoint3: "Centralised procurement for ingredients", franchisePoint4: "Strong festival & wedding season demand",
+        franchiseSupport: "We will give you complete support — shop layout, menu planning, staff training, even marketing creatives.",
+        franchiseReq: "Basic Requirements", franchiseReq1: "400–800 sq.ft prime location shop", franchiseReq2: "Initial investment (setup + working capital)", franchiseReq3: "Staff hiring & hygiene commitment", franchiseReq4: "Brand standards follow readiness",
+        franchiseContact: "For franchise details email: franchise@radhikasweets.in or call: +91-98765 43210",
+        orderTitle: "Order Online (Enquiry)", orderSubtitle: "This is an enquiry form — details will go to the shop, and they will call or WhatsApp you to confirm.",
+        orderName: "Your Name", orderPhone: "Phone Number", orderSweet: "Select Sweet", orderQty: "Quantity (kg / boxes)", orderNote: "Note (optional)", orderNotePlaceholder: "E.g. 1kg without silver vark, pack in 2 boxes...",
+        submitOrder: "Submit Order Enquiry", orderSummary: "Order Summary (Preview)", orderSummaryName: "Name:", orderSummaryPhone: "Phone:", orderSummaryItem: "Item:", orderSummaryQty: "Quantity:", orderSummaryNote: "Note:",
+        approxPrice: "Approx price idea (shop will confirm):", priceNote: "Final bill depends on weight, packing and current rate.",
+        contactTitle: "Contact Us", contactSubtitle: "Bulk orders, festive hampers, catering – contact us for everything.",
+        contactName: "Your Name", contactPhone: "Phone Number", contactMessage: "Your Message", contactMessagePlaceholder: "I want 2kg mixed sweets for office...", sendMessage: "Send Message", thankYou: "✔ Thank you! We will contact you shortly.",
+        shopDetails: "Shop Details", shopAddress: "Shop No. 12, Sweet Lane, Near Central Market, Your City, India", shopPhone: "Phone:", shopEmail: "Email:", shopTimings: "Timings:", shopTimingsValue: "8:00 AM – 10:30 PM (All Days)", followUs: "Follow us:",
+        adminTitle: "Admin Dashboard (Demo)", adminOrders: "Recent Order Enquiries", noOrders: "No order enquiries yet.", adminAdd: "Add New Sweet to Menu", adminSweet: "Sweet Name", adminPrice: "Price (e.g. ₹500/kg)", adminImage: "Image URL (optional)", adminAddBtn: "Add Sweet", adminMenu: "Current Menu Items", adminSuccess: "New sweet added to menu (front-end only).",
+        footerCopyright: "All rights reserved.", footerMade: "Made with ❤️ & pure desi ghee | Follow us on Instagram & Facebook",
+      },
+      hi: {
+        navHome: "होम", navMenu: "मेनू", navGallery: "गैलरी", navAbout: "हमारे बारे में", navFranchise: "फ्रेंचाइज़", navOrder: "ऑनलाइन ऑर्डर करें", navContact: "संपर्क करें", navAdmin: "एडमिन",
+        heroPill: "शुद्ध देसी घी • रोज़ ताज़ा", heroTitle: "राधिका स्वीट्स में आपका स्वागत है - परंपरागत खुशियों का स्वाद",
+        typewriter1: "शुद्ध देसी घी से बनी घर जैसी मिठाई।", typewriter2: "हर सुबह ताज़ी मिठाई तैयार की जाती है।", typewriter3: "त्योहारों, शादियों और रोज़मर्रा की चाहत के लिए परफेक्ट।",
+        heroDesc: "नरम, समृद्ध और प्रामाणिक भारतीय मिठाई — गुलाब जामुन और काजू कतली से लेकर त्योहारों की मोतीचूर के लड्डू तक। सब कुछ यहीं, प्यार से ताज़ा तैयार।",
+        viewMenu: "मेनू देखें", orderOnline: "ऑनलाइन ऑर्डर करें ⮟",
+        badge1: "1998 से", badge2: "100% शुद्ध देसी घी", badge3: "उसी दिन डिलीवरी*",
+        heroNote: "हर सुबह ताज़ी बैच तैयार की जाती है — घर जैसा स्वाद, लेकिन थोड़ा अतिरिक्त विशेष। त्योहारों, जन्मदिनों और छोटी खुशियों के लिए परफेक्ट।",
+        menuTitle: "हमारा मेनू", galleryTitle: "गैलरी", gallerySubtitle: "मिठाई, पल और उत्सव — सब कुछ एक जगह।",
+        aboutTitle: "राधिका स्वीट्स के बारे में", aboutSubtitle: "थोड़ी सी इतिहास, बहुत सारा प्यार और खूब सारा स्वाद। यह राधिका स्वीट्स की कहानी है।",
+        aboutStory: "राधिका स्वीट्स की शुरुआत 1998 में एक छोटी सी दुकान से हुई थी। आज हम शहर के सबसे पसंदीदा मिठाई ब्रांडों में से एक हैं — लेकिन अभी भी हर बैच घर जैसी देखभाल से बनता है।",
+        aboutFocus: "हमारा ध्यान सिर्फ दो चीजों पर है — गुणवत्ता और निरंतरता। शुद्ध देसी घी, प्रीमियम ड्राई फ्रूट्स और पीढ़ियों पुरानी रेसिपी हमारी पहचान है।",
+        aboutValues: "हमारे मूल्य", value1: "100% शुद्ध देसी घी से बनी मिठाई", value2: "हर सुबह ताज़ी बैच तैयार", value3: "कस्टम गिफ्ट हैम्पर्स और कॉर्पोरेट ऑर्डर", value4: "ग्राहक प्रतिक्रिया को गंभीरता से लिया जाता है", value5: "स्वच्छ रसोई और प्रशिक्षित कर्मचारी",
+        franchiseTitle: "फ्रेंचाइज़ के अवसर", franchiseSubtitle: "अपने शहर में राधिका स्वीट्स की शाखा खोलना चाहते हैं? ये विवरण आपके लिए हैं।",
+        franchiseWhy: "राधिका स्वीट्स फ्रेंचाइज़ क्यों?", franchisePoint1: "1998 से स्थापित ब्रांड विश्वास", franchisePoint2: "मानकीकृत रेसिपी और प्रशिक्षण समर्थन", franchisePoint3: "सामग्री के लिए केंद्रीकृत खरीद", franchisePoint4: "त्योहार और शादी के मौसम में मजबूत मांग",
+        franchiseSupport: "हम आपको पूर्ण समर्थन देंगे — दुकान का लेआउट, मेनू योजना, कर्मचारी प्रशिक्षण, यहां तक कि मार्केटिंग क्रिएटिव्स।",
+        franchiseReq: "बुनियादी आवश्यकताएं", franchiseReq1: "400–800 वर्ग फुट प्राइम लोकेशन दुकान", franchiseReq2: "प्रारंभिक निवेश (सेटअप + कार्यशील पूंजी)", franchiseReq3: "कर्मचारी भर्ती और स्वच्छता प्रतिबद्धता", franchiseReq4: "ब्रांड मानकों का पालन करने की तैयारी",
+        franchiseContact: "फ्रेंचाइज़ विवरण के लिए ईमेल करें: franchise@radhikasweets.in या कॉल करें: +91-98765 43210",
+        orderTitle: "ऑनलाइन ऑर्डर करें (पूछताछ)", orderSubtitle: "यह एक पूछताछ फॉर्म है — विवरण दुकान तक जाएंगे, और वे आपको कन्फर्म करने के लिए कॉल या व्हाट्सएप करेंगे।",
+        orderName: "आपका नाम", orderPhone: "फोन नंबर", orderSweet: "मिठाई चुनें", orderQty: "मात्रा (किग्रा / बॉक्स)", orderNote: "नोट (वैकल्पिक)", orderNotePlaceholder: "उदा. 1 किग्रा बिना चांदी के वर्क, 2 बॉक्स में पैक करें...",
+        submitOrder: "ऑर्डर पूछताछ जमा करें", orderSummary: "ऑर्डर सारांश (पूर्वावलोकन)", orderSummaryName: "नाम:", orderSummaryPhone: "फोन:", orderSummaryItem: "आइटम:", orderSummaryQty: "मात्रा:", orderSummaryNote: "नोट:",
+        approxPrice: "अनुमानित मूल्य विचार (दुकान कन्फर्म करेगी):", priceNote: "अंतिम बिल वजन, पैकिंग और वर्तमान दर पर निर्भर करता है।",
+        contactTitle: "हमसे संपर्क करें", contactSubtitle: "बल्क ऑर्डर, त्योहार के हैम्पर्स, कैटरिंग – सब कुछ के लिए हमसे संपर्क करें।",
+        contactName: "आपका नाम", contactPhone: "फोन नंबर", contactMessage: "आपका संदेश", contactMessagePlaceholder: "मुझे ऑफिस के लिए 2 किग्रा मिश्रित मिठाई चाहिए...", sendMessage: "संदेश भेजें", thankYou: "✔ धन्यवाद! हम जल्द ही आपसे संपर्क करेंगे।",
+        shopDetails: "दुकान विवरण", shopAddress: "दुकान नंबर 12, स्वीट लेन, सेंट्रल मार्केट के पास, आपका शहर, भारत", shopPhone: "फोन:", shopEmail: "ईमेल:", shopTimings: "समय:", shopTimingsValue: "सुबह 8:00 - रात 10:30 (सभी दिन)", followUs: "हमें फॉलो करें:",
+        adminTitle: "एडमिन डैशबोर्ड (डेमो)", adminOrders: "हाल की ऑर्डर पूछताछ", noOrders: "अभी तक कोई ऑर्डर पूछताछ नहीं।", adminAdd: "मेनू में नई मिठाई जोड़ें", adminSweet: "मिठाई का नाम", adminPrice: "कीमत (उदा. ₹500/किग्रा)", adminImage: "इमेज URL (वैकल्पिक)", adminAddBtn: "मिठाई जोड़ें", adminMenu: "वर्तमान मेनू आइटम", adminSuccess: "नई मिठाई मेनू में जोड़ी गई (केवल फ्रंट-एंड)।",
+        footerCopyright: "सर्वाधिकार सुरक्षित।", footerMade: "❤️ और शुद्ध देसी घी के साथ बनाया गया | हमें Instagram और Facebook पर फॉलो करें",
+      },
+      gu: {
+        navHome: "હોમ", navMenu: "મેનુ", navGallery: "ગેલેરી", navAbout: "આપણા વિશે", navFranchise: "ફ્રેંચાઇઝ", navOrder: "ઓનલાઇન ઓર્ડર કરો", navContact: "સંપર્ક કરો", navAdmin: "એડમિન",
+        heroPill: "શુદ્ધ દેશી ઘી • દૈનિક તાજું", heroTitle: "રાધિકા સ્વીટ્સમાં આપનું સ્વાગત છે - પરંપરાગત સુખનો સ્વાદ",
+        typewriter1: "શુદ્ધ દેશી ઘીથી બનેલી ઘરજેવી મીઠાઈ।", typewriter2: "દર સવારે તાજી મીઠાઈ તૈયાર કરવામાં આવે છે।", typewriter3: "તહેવારો, લગ્નો અને રોજિંદા ઇચ્છા માટે પરફેક્ટ।",
+        heroDesc: "નરમ, સમૃદ્ધ અને અધિકૃત ભારતીય મીઠાઈ — ગુલાબ જામુન અને કાજુ કતલી થી લઈને તહેવારોની મોતીચૂર લાડુ સુધી। બધું અહીં, પ્રેમથી તાજું તૈયાર।",
+        viewMenu: "મેનુ જુઓ", orderOnline: "ઓનલાઇન ઓર્ડર કરો ⮟",
+        badge1: "1998 થી", badge2: "100% શુદ્ધ દેશી ઘી", badge3: "સમાન દિવસ ડિલીવરી*",
+        heroNote: "દર સવારે તાજી બેચ તૈયાર કરવામાં આવે છે — ઘરજેવો સ્વાદ, પણ થોડો વધુ વિશેષ। તહેવારો, જન્મદિવસ અને નાની ખુશીઓ માટે પરફેક્ટ।",
+        menuTitle: "આપણું મેનુ", galleryTitle: "ગેલેરી", gallerySubtitle: "મીઠાઈ, ક્ષણો અને ઉત્સવ — બધું એક જગ્યાએ।",
+        aboutTitle: "રાધિકા સ્વીટ્સ વિશે", aboutSubtitle: "થોડો ઇતિહાસ, ઘણો પ્રેમ અને પુષ્કળ સ્વાદ. આ રાધિકા સ્વીટ્સની કહાણી છે.",
+        aboutStory: "રાધિકા સ્વીટ્સની શરૂઆત 1998માં એક નાની દુકાનથી થઈ હતી. આજે આપણે શહેરની સૌથી પ્રિય મીઠાઈ બ્રાન્ડમાંથી એક છીએ — પણ હજુ પણ દરેક બેચ ઘરજેવી સંભાળ સાથે બનાવવામાં આવે છે.",
+        aboutFocus: "આપણું ધ્યાન માત્ર બે વસ્તુઓ પર છે — ગુણવત્તા અને સુસંગતતા. શુદ્ધ દેશી ઘી, પ્રીમિયમ ડ્રાય ફ્રુટ્સ અને પેઢીઓ પુરાણી રેસિપી આપણી ઓળખ છે.",
+        aboutValues: "આપણાં મૂલ્યો", value1: "100% શુદ્ધ દેશી ઘીથી બનેલી મીઠાઈ", value2: "દર સવારે તાજી બેચ તૈયાર", value3: "કસ્ટમ ગિફ્ટ હેમ્પર્સ અને કોર્પોરેટ ઓર્ડર", value4: "ગ્રાહક પ્રતિક્રિયા ગંભીરતાથી લેવામાં આવે છે", value5: "સ્વચ્છ રસોઈ અને પ્રશિક્ષિત કર્મચારીઓ",
+        franchiseTitle: "ફ્રેંચાઇઝ તકો", franchiseSubtitle: "તમારા શહેરમાં રાધિકા સ્વીટ્સની શાખા ખોલવા માંગો છો? આ વિગતો તમારા માટે છે.",
+        franchiseWhy: "રાધિકા સ્વીટ્સ ફ્રેંચાઇઝ શા માટે?", franchisePoint1: "1998 થી સ્થાપિત બ્રાન્ડ વિશ્વાસ", franchisePoint2: "માનક રેસિપી અને તાલીમ સમર્થન", franchisePoint3: "ઘટકો માટે કેન્દ્રીય ખરીદી", franchisePoint4: "તહેવાર અને લગ્ન સીઝનમાં મજબૂત માંગ",
+        franchiseSupport: "આપણે તમને સંપૂર્ણ સમર્થન આપીશું — દુકાનનું લેઆઉટ, મેનુ આયોજન, કર્મચારી તાલીમ, તો પણ માર્કેટિંગ ક્રિએટિવ્સ.",
+        franchiseReq: "મૂળભૂત આવશ્યકતાઓ", franchiseReq1: "400–800 ચોરસ ફુટ પ્રાઇમ લોકેશન દુકાન", franchiseReq2: "પ્રારંભિક રોકાણ (સેટઅપ + કાર્યશીલ મૂડી)", franchiseReq3: "કર્મચારી ભરતી અને સ્વચ્છતા પ્રતિબદ્ધતા", franchiseReq4: "બ્રાન્ડ ધોરણો અનુસરવાની તૈયારી",
+        franchiseContact: "ફ્રેંચાઇઝ વિગતો માટે ઈમેલ કરો: franchise@radhikasweets.in અથવા કૉલ કરો: +91-98765 43210",
+        orderTitle: "ઓનલાઇન ઓર્ડર કરો (પૂછપરછ)", orderSubtitle: "આ એક પૂછપરછ ફોર્મ છે — વિગતો દુકાન સુધી જશે, અને તેઓ તમને કન્ફર્મ કરવા માટે કૉલ અથવા વ્હાટ્સએપ કરશે.",
+        orderName: "તમારું નામ", orderPhone: "ફોન નંબર", orderSweet: "મીઠાઈ પસંદ કરો", orderQty: "જથ્થો (કિગ્રા / બોક્સ)", orderNote: "નોટ (વૈકલ્પિક)", orderNotePlaceholder: "ઉદા. 1 કિગ્રા ચાંદીના વર્ક વિના, 2 બોક્સમાં પેક કરો...",
+        submitOrder: "ઓર્ડર પૂછપરછ સબમિટ કરો", orderSummary: "ઓર્ડર સારાંશ (પૂર્વાવલોકન)", orderSummaryName: "નામ:", orderSummaryPhone: "ફોન:", orderSummaryItem: "આઇટમ:", orderSummaryQty: "જથ્થો:", orderSummaryNote: "નોટ:",
+        approxPrice: "અંદાજિત કિંમત વિચાર (દુકાન કન્ફર્મ કરશે):", priceNote: "અંતિમ બિલ વજન, પેકિંગ અને વર્તમાન દર પર આધાર રાખે છે.",
+        contactTitle: "આપણો સંપર્ક કરો", contactSubtitle: "બલ્ક ઓર્ડર, તહેવાર હેમ્પર્સ, કેટરિંગ – બધા માટે આપણો સંપર્ક કરો.",
+        contactName: "તમારું નામ", contactPhone: "ફોન નંબર", contactMessage: "તમારો સંદેશ", contactMessagePlaceholder: "મને ઓફિસ માટે 2 કિગ્રા મિશ્ર મીઠાઈ જોઈએ છે...", sendMessage: "સંદેશ મોકલો", thankYou: "✔ આભાર! આપણે જલ્દીથી તમારો સંપર્ક કરીશું.",
+        shopDetails: "દુકાન વિગતો", shopAddress: "દુકાન નંબર 12, સ્વીટ લેન, સેન્ટ્રલ માર્કેટ પાસે, તમારું શહર, ભારત", shopPhone: "ફોન:", shopEmail: "ઈમેલ:", shopTimings: "સમય:", shopTimingsValue: "સવારે 8:00 - રાત 10:30 (બધા દિવસ)", followUs: "આપણને અનુસરો:",
+        adminTitle: "એડમિન ડેશબોર્ડ (ડેમો)", adminOrders: "તાજેતરની ઓર્ડર પૂછપરછ", noOrders: "હજુ કોઈ ઓર્ડર પૂછપરછ નથી.", adminAdd: "મેનુમાં નવી મીઠાઈ ઉમેરો", adminSweet: "મીઠાઈનું નામ", adminPrice: "કિંમત (ઉદા. ₹500/કિગ્રા)", adminImage: "ઇમેજ URL (વૈકલ્પિક)", adminAddBtn: "મીઠાઈ ઉમેરો", adminMenu: "વર્તમાન મેનુ આઇટમ", adminSuccess: "નવી મીઠાઈ મેનુમાં ઉમેરવામાં આવી (માત્ર ફ્રન્ટ-એન્ડ).",
+        footerCopyright: "બધાધિકાર આરક્ષિત.", footerMade: "❤️ અને શુદ્ધ દેશી ઘી સાથે બનાવેલું | આપણને Instagram અને Facebook પર અનુસરો",
+      },
+    };
+
     // --- DATA ---
     const initialMenuItems = [
       {
@@ -620,16 +708,17 @@
     ];
 
     // --- NAVBAR ---
-    function Navbar({ activePage, setActivePage, cartCount, goToOrder }) {
+    function Navbar({ activePage, setActivePage, cartCount, goToOrder, language, setLanguage }) {
+      const t = translations[language];
       const navItems = [
-        { key: "home", label: "Home" },
-        { key: "menu", label: "Menu" },
-        { key: "gallery", label: "Gallery" },
-        { key: "about", label: "About" },
-        { key: "franchise", label: "Franchise" },
-        { key: "order", label: "Order Online" },
-        { key: "contact", label: "Contact" },
-        { key: "admin", label: "Admin" }
+        { key: "home", label: t.navHome },
+        { key: "menu", label: t.navMenu },
+        { key: "gallery", label: t.navGallery },
+        { key: "about", label: t.navAbout },
+        { key: "franchise", label: t.navFranchise },
+        { key: "order", label: t.navOrder },
+        { key: "contact", label: t.navContact },
+        { key: "admin", label: t.navAdmin }
       ];
 
       return (
@@ -655,6 +744,13 @@
                     </li>
                   ))}
                   <li>
+                    <select value={language} onChange={(e) => setLanguage(e.target.value)} style={{ padding: "0.45rem 0.7rem", borderRadius: "999px", border: "none", background: "linear-gradient(135deg, #ff9f68, #ff7b54)", color: "#fff", fontSize: "0.85rem", fontWeight: "600", cursor: "pointer" }}>
+                      <option value="en" style={{ background: "#fff", color: "#2b1b15" }}>English</option>
+                      <option value="hi" style={{ background: "#fff", color: "#2b1b15" }}>हिंदी</option>
+                      <option value="gu" style={{ background: "#fff", color: "#2b1b15" }}>ગુજરાતી</option>
+                    </select>
+                  </li>
+                  <li>
                     <button className="order-btn" onClick={goToOrder}>
                       🛒 Order
                       <span className="cart-count">{cartCount}</span>
@@ -670,12 +766,9 @@
 
     // --- PAGES ---
 
-    function HomePage({ goToMenu, goToOrder }) {
-      const lines = [
-        "Pure desi ghee se bani ghar-jaisi mithai.",
-        "Fresh sweets prepared every single morning.",
-        "Perfect for festivals, weddings & daily cravings."
-      ];
+    function HomePage({ goToMenu, goToOrder, language }) {
+      const t = translations[language];
+      const lines = [t.typewriter1, t.typewriter2, t.typewriter3];
       const [display, setDisplay] = useState("");
       const [lineIndex, setLineIndex] = useState(0);
       const [charIndex, setCharIndex] = useState(0);
@@ -705,31 +798,25 @@
           <section className="hero">
             <div className="hero-left">
               <div className="hero-pill">
-                <span>🧈</span> Pure Desi Ghee • Daily Fresh
+                <span>🧈</span> {t.heroPill}
               </div>
               <h1>
-                Welcome to <span className="highlight">Radhika Sweets</span>
-                <br />
-                Taste of Traditional Happiness
+                {t.heroTitle}
               </h1>
               <div className="typewriter">{display}</div>
-              <p>
-                Soft, rich and authentic Indian mithai — from <b>Gulab Jamun</b> and{" "}
-                <b>Kaju Katli</b> to festive <b>Motichoor Ladoo</b>. Sab kuch yahin,
-                freshly prepared with love.
-              </p>
+              <p>{t.heroDesc}</p>
               <div className="hero-actions">
                 <button className="btn-primary" onClick={goToMenu}>
-                  View Menu
+                  {t.viewMenu}
                 </button>
                 <button className="btn-ghost" onClick={goToOrder}>
-                  Order Online ⮟
+                  {t.orderOnline}
                 </button>
               </div>
               <div className="hero-badges">
-                <span className="badge">🎉 Since 1998</span>
-                <span className="badge">🧈 100% Pure Desi Ghee</span>
-                <span className="badge">🚚 Same Day Delivery*</span>
+                <span className="badge">🎉 {t.badge1}</span>
+                <span className="badge">🧈 {t.badge2}</span>
+                <span className="badge">🚚 {t.badge3}</span>
               </div>
             </div>
 
@@ -741,11 +828,7 @@
                     alt="Assorted Indian Sweets Tray"
                   />
                 </div>
-                <p className="hero-note">
-                  Har subah fresh batch tayyar hota hai — ghar jaisa swaad, lekin
-                  thoda extra special. Perfect for festivals, birthdays aur choti-choti
-                  khushiyan. 🎊
-                </p>
+                <p className="hero-note">{t.heroNote}</p>
               </div>
             </div>
           </section>
@@ -753,11 +836,12 @@
       );
     }
 
-    function MenuPage({ items, onAddToCart }) {
+    function MenuPage({ items, onAddToCart, language }) {
+      const t = translations[language];
       return (
         <div className="main-wrapper">
           <div className="page-heading">
-            <h2 className="page-title">Our Menu</h2>
+            <h2 className="page-title">{t.menuTitle}</h2>
             <p className="page-subtitle">
               
             </p>
@@ -786,13 +870,14 @@
       );
     }
 
-    function GalleryPage() {
+    function GalleryPage({ language }) {
+      const t = translations[language];
       return (
         <div className="main-wrapper">
           <div className="page-heading">
-            <h2 className="page-title">Gallery</h2>
+            <h2 className="page-title">{t.galleryTitle}</h2>
             <p className="page-subtitle">
-              Mithai, moments aur celebrations — sab kuch ek hi jagah. 🎉
+              {t.gallerySubtitle}
             </p>
           </div>
           <section className="gallery-grid">
@@ -807,38 +892,32 @@
       );
     }
 
-    function AboutPage() {
+    function AboutPage({ language }) {
+      const t = translations[language];
       return (
         <div className="main-wrapper">
           <div className="page-heading">
-            <h2 className="page-title">About Radhika Sweets</h2>
-            <p className="page-subtitle">
-              Thodi si history, thoda sa pyaar aur bahut sara swaad. Yeh hai
-              Radhika Sweets ki kahaani.
-            </p>
+            <h2 className="page-title">{t.aboutTitle}</h2>
+            <p className="page-subtitle">{t.aboutSubtitle}</p>
           </div>
           <section className="two-col">
             <div className="panel">
-              <h3>Hamari Kahaani</h3>
+              <h3>{t.aboutTitle}</h3>
               <p style={{ marginBottom: "0.6rem" }}>
-                Radhika Sweets ki shuruaat 1998 me ek chhoti si dukaan se hui thi.
-                Aaj hum city ke most-loved mithai brands me se ek hain — lekin ab
-                bhi har batch ghar jaisi care se banta hai.
+                {t.aboutStory}
               </p>
               <p>
-                Hamara focus sirf do cheezon par hai — <b>quality</b> aur{" "}
-                <b>consistency</b>. Pure desi ghee, premium dry fruits aur
-                generations-old recipes ka combination hi hamari identity hai.
+                {t.aboutFocus}
               </p>
             </div>
             <div className="panel">
-              <h3>Hamare Values</h3>
+              <h3>{t.aboutValues}</h3>
               <ul>
-                <li>🧈 100% pure desi ghee based mithai</li>
-                <li>📅 Roz subah fresh batch tayyar</li>
-                <li>🎁 Custom gift hampers & corporate orders</li>
-                <li>💬 Customer feedback ko seriously lena</li>
-                <li>🧑‍🍳 Hygienic kitchen & trained staff</li>
+                <li>🧈 {t.value1}</li>
+                <li>📅 {t.value2}</li>
+                <li>🎁 {t.value3}</li>
+                <li>💬 {t.value4}</li>
+                <li>🧑‍🍳 {t.value5}</li>
               </ul>
             </div>
           </section>
@@ -846,42 +925,37 @@
       );
     }
 
-    function FranchisePage() {
+    function FranchisePage({ language }) {
+      const t = translations[language];
       return (
         <div className="main-wrapper">
           <div className="page-heading">
-            <h2 className="page-title">Franchise Opportunities</h2>
-            <p className="page-subtitle">
-              Apne sheher me Radhika Sweets ki branch kholna chahte ho? Ye details
-              aapke liye hain.
-            </p>
+            <h2 className="page-title">{t.franchiseTitle}</h2>
+            <p className="page-subtitle">{t.franchiseSubtitle}</p>
           </div>
           <section className="two-col">
             <div className="panel">
-              <h3>Why Radhika Sweets Franchise?</h3>
+              <h3>{t.franchiseWhy}</h3>
               <ul>
-                <li>✅ Established brand trust since 1998</li>
-                <li>✅ Standardised recipes & training support</li>
-                <li>✅ Centralised procurement for ingredients</li>
-                <li>✅ Strong festival & wedding season demand</li>
+                <li>✅ {t.franchisePoint1}</li>
+                <li>✅ {t.franchisePoint2}</li>
+                <li>✅ {t.franchisePoint3}</li>
+                <li>✅ {t.franchisePoint4}</li>
               </ul>
               <p style={{ marginTop: "0.6rem" }}>
-                Hum aapko complete support denge — shop layout, menu planning,
-                staff training, even marketing creatives tak.
+                {t.franchiseSupport}
               </p>
             </div>
             <div className="panel">
-              <h3>Basic Requirements</h3>
+              <h3>{t.franchiseReq}</h3>
               <ul>
-                <li>🏬 400–800 sq.ft prime location shop</li>
-                <li>💰 Initial investment (setup + working capital)</li>
-                <li>👨‍🍳 Staff hiring & hygiene commitment</li>
-                <li>🤝 Brand standards follow karne ki readiness</li>
+                <li>🏬 {t.franchiseReq1}</li>
+                <li>💰 {t.franchiseReq2}</li>
+                <li>👨‍🍳 {t.franchiseReq3}</li>
+                <li>🤝 {t.franchiseReq4}</li>
               </ul>
               <p style={{ marginTop: "0.6rem" }}>
-                Franchise details ke liye mail karein:{" "}
-                <b>franchise@radhikasweets.in</b> ya{" "}
-                <b>+91-98765 43210</b> par call karein.
+                {t.franchiseContact}
               </p>
             </div>
           </section>
@@ -889,7 +963,8 @@
       );
     }
 
-    function OrderPage({ items, onSubmitOrder }) {
+    function OrderPage({ items, onSubmitOrder, language }) {
+      const t = translations[language];
       const [name, setName] = useState("");
       const [phone, setPhone] = useState("");
       const [selectedItem, setSelectedItem] = useState(items[0]?.name || "");
@@ -908,7 +983,7 @@
         setPhone("");
         setQuantity(1);
         setNote("");
-        alert("Order enquiry submitted! Shop aapse contact karega.");
+        alert("Order enquiry submitted! Shop will contact you.");
       };
 
       const selected = items.find((i) => i.name === selectedItem);
@@ -916,36 +991,33 @@
       return (
         <div className="main-wrapper">
           <div className="page-heading">
-            <h2 className="page-title">Order Online (Enquiry)</h2>
-            <p className="page-subtitle">
-              Yeh ek enquiry form hai — details shop tak jayengi, aur wo aapko call
-              ya WhatsApp kareinge confirm ke liye.
-            </p>
+            <h2 className="page-title">{t.orderTitle}</h2>
+            <p className="page-subtitle">{t.orderSubtitle}</p>
           </div>
 
           <section className="form-grid">
             <div className="panel">
               <form onSubmit={handleSubmit}>
                 <div>
-                  <label>Your Name</label>
+                  <label>{t.orderName}</label>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Enter your name"
+                    placeholder={t.orderName}
                     required
                   />
                 </div>
                 <div>
-                  <label>Phone Number</label>
+                  <label>{t.orderPhone}</label>
                   <input
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    placeholder="Enter your phone number"
+                    placeholder={t.orderPhone}
                     required
                   />
                 </div>
                 <div>
-                  <label>Select Sweet</label>
+                  <label>{t.orderSweet}</label>
                   <select
                     value={selectedItem}
                     onChange={(e) => setSelectedItem(e.target.value)}
@@ -958,7 +1030,7 @@
                   </select>
                 </div>
                 <div>
-                  <label>Quantity (kg / boxes)</label>
+                  <label>{t.orderQty}</label>
                   <input
                     type="number"
                     min="1"
@@ -967,47 +1039,46 @@
                   />
                 </div>
                 <div>
-                  <label>Note (optional)</label>
+                  <label>{t.orderNote}</label>
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
-                    placeholder="E.g. 1kg without silver vark, pack in 2 boxes..."
+                    placeholder={t.orderNotePlaceholder}
                   ></textarea>
                 </div>
                 <button className="btn-primary" type="submit">
-                  Submit Order Enquiry
+                  {t.submitOrder}
                 </button>
               </form>
             </div>
 
             <div className="summary-box">
               <h3 style={{ fontSize: "1rem", marginBottom: "0.5rem" }}>
-                Order Summary (Preview)
+                {t.orderSummary}
               </h3>
               <p>
-                <b>Name:</b> {name || "—"}
+                <b>{t.orderSummaryName}</b> {name || "—"}
               </p>
               <p>
-                <b>Phone:</b> {phone || "—"}
+                <b>{t.orderSummaryPhone}</b> {phone || "—"}
               </p>
               <p>
-                <b>Item:</b> {selectedItem || "—"}
+                <b>{t.orderSummaryItem}</b> {selectedItem || "—"}
               </p>
               <p>
-                <b>Quantity:</b> {quantity || "—"}
+                <b>{t.orderSummaryQty}</b> {quantity || "—"}
               </p>
               <p>
-                <b>Note:</b> {note || "—"}
+                <b>{t.orderSummaryNote}</b> {note || "—"}
               </p>
               <hr style={{ margin: "0.7rem 0", borderColor: "#f0d2b3" }} />
               {selected && (
                 <>
                   <p style={{ fontSize: "0.85rem", color: "#6c5240" }}>
-                    Approx price idea (shop confirm karegi): <b>{selected.price}</b>{" "}
-                    per unit.
+                    {t.approxPrice} <b>{selected.price}</b> per unit.
                   </p>
                   <p style={{ fontSize: "0.8rem", color: "#a17450", marginTop: "0.3rem" }}>
-                    Final bill weight, packing aur current rate par depend karega.
+                    {t.priceNote}
                   </p>
                 </>
               )}
@@ -1017,12 +1088,13 @@
       );
     }
 
-    function ContactPage() {
+    function ContactPage({ language }) {
+      const t = translations[language];
       const [status, setStatus] = useState("");
 
       const handleSubmit = (e) => {
         e.preventDefault();
-        setStatus("✔ Thank you! We will contact you shortly.");
+        setStatus(t.thankYou);
         setTimeout(() => setStatus(""), 3500);
         e.target.reset();
       };
@@ -1030,28 +1102,26 @@
       return (
         <div className="main-wrapper">
           <div className="page-heading">
-            <h2 className="page-title">Contact Us</h2>
-            <p className="page-subtitle">
-              Bulk orders, festive hampers, catering – sab ke liye humse contact karein.
-            </p>
+            <h2 className="page-title">{t.contactTitle}</h2>
+            <p className="page-subtitle">{t.contactSubtitle}</p>
           </div>
           <section className="form-grid">
             <div className="panel">
               <form onSubmit={handleSubmit}>
                 <div>
-                  <label>Your Name</label>
-                  <input placeholder="Enter your name" required />
+                  <label>{t.contactName}</label>
+                  <input placeholder={t.contactName} required />
                 </div>
                 <div>
-                  <label>Phone Number</label>
-                  <input placeholder="Enter your phone number" required />
+                  <label>{t.contactPhone}</label>
+                  <input placeholder={t.contactPhone} required />
                 </div>
                 <div>
-                  <label>Your Message</label>
-                  <textarea placeholder="I want 2kg mixed sweets for office..." required />
+                  <label>{t.contactMessage}</label>
+                  <textarea placeholder={t.contactMessagePlaceholder} required />
                 </div>
                 <button className="btn-primary" type="submit">
-                  Send Message
+                  {t.sendMessage}
                 </button>
                 {status && (
                   <p style={{ marginTop: "0.4rem", color: "#2b7a17", fontSize: "0.85rem" }}>
@@ -1061,24 +1131,22 @@
               </form>
             </div>
             <div className="panel">
-              <h3>Shop Details</h3>
+              <h3>{t.shopDetails}</h3>
               <p>
                 <b>Radhika Sweets</b>
                 <br />
-                Shop No. 12, Sweet Lane, Near Central Market,
+                {t.shopAddress}
+              </p>
+              <p style={{ marginTop: "0.4rem" }}>
+                <b>{t.shopPhone}</b> +91-98765 43210
                 <br />
-                Your City, India
+                <b>{t.shopEmail}</b> hello@radhikasweets.in
               </p>
               <p style={{ marginTop: "0.4rem" }}>
-                <b>Phone:</b> +91-98765 43210
-                <br />
-                <b>Email:</b> hello@radhikasweets.in
+                <b>{t.shopTimings}</b> {t.shopTimingsValue}
               </p>
               <p style={{ marginTop: "0.4rem" }}>
-                <b>Timings:</b> 8:00 AM – 10:30 PM (All Days)
-              </p>
-              <p style={{ marginTop: "0.4rem" }}>
-                Follow us: Instagram • Facebook
+                {t.followUs} Instagram • Facebook
               </p>
               <iframe
                 title="map"
@@ -1095,7 +1163,8 @@
       );
     }
 
-    function AdminPage({ items, orders, onAddItem }) {
+    function AdminPage({ items, orders, onAddItem, language }) {
+      const t = translations[language];
       const [name, setName] = useState("");
       const [price, setPrice] = useState("");
       const [img, setImg] = useState("");
@@ -1117,22 +1186,22 @@
         setName("");
         setPrice("");
         setImg("");
-        alert("New sweet added to menu (front-end only).");
+        alert(t.adminSuccess);
       };
 
       return (
         <div className="main-wrapper">
           <div className="page-heading">
-            <h2 className="page-title">Admin Dashboard (Demo)</h2>
+            <h2 className="page-title">{t.adminTitle}</h2>
             <p className="page-subtitle">
               
             </p>
           </div>
           <section className="two-col">
             <div className="panel">
-              <h3 className="admin-section-title">Recent Order Enquiries</h3>
+              <h3 className="admin-section-title">{t.adminOrders}</h3>
               {orders.length === 0 ? (
-                <p style={{ fontSize: "0.85rem" }}>Abhi tak koi order enquiry nahi hai.</p>
+                <p style={{ fontSize: "0.85rem" }}>{t.noOrders}</p>
               ) : (
                 <table>
                   <thead>
@@ -1157,10 +1226,10 @@
               )}
             </div>
             <div className="panel">
-              <h3 className="admin-section-title">Add New Sweet to Menu</h3>
+              <h3 className="admin-section-title">{t.adminAdd}</h3>
               <form onSubmit={handleAdd}>
                 <div>
-                  <label>Sweet Name</label>
+                  <label>{t.adminSweet}</label>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -1168,7 +1237,7 @@
                   />
                 </div>
                 <div>
-                  <label>Price (e.g. ₹500/kg)</label>
+                  <label>{t.adminPrice}</label>
                   <input
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
@@ -1176,7 +1245,7 @@
                   />
                 </div>
                 <div>
-                  <label>Image URL (optional)</label>
+                  <label>{t.adminImage}</label>
                   <input
                     value={img}
                     onChange={(e) => setImg(e.target.value)}
@@ -1184,7 +1253,7 @@
                   />
                 </div>
                 <button className="btn-primary" type="submit">
-                  Add Sweet
+                  {t.adminAddBtn}
                 </button>
               </form>
               <p style={{ marginTop: "0.6rem", fontSize: "0.8rem", color: "#a17450" }}>
@@ -1194,7 +1263,7 @@
           </section>
 
           <div className="panel" style={{ marginTop: "1rem" }}>
-            <h3 className="admin-section-title">Current Menu Items ({items.length})</h3>
+            <h3 className="admin-section-title">{t.adminMenu} ({items.length})</h3>
             <table>
               <thead>
                 <tr>
@@ -1222,6 +1291,8 @@
       const [menuItems, setMenuItems] = useState(initialMenuItems);
       const [cartCount, setCartCount] = useState(0);
       const [orders, setOrders] = useState([]);
+      const [language, setLanguage] = useState("en");
+      const t = translations[language];
 
       const goToMenu = () => setActivePage("menu");
       const goToOrder = () => setActivePage("order");
@@ -1244,25 +1315,25 @@
       switch (activePage) {
         case "menu":
           pageContent = (
-            <MenuPage items={menuItems} onAddToCart={handleAddToCart} />
+            <MenuPage items={menuItems} onAddToCart={handleAddToCart} language={language} />
           );
           break;
         case "gallery":
-          pageContent = <GalleryPage />;
+          pageContent = <GalleryPage language={language} />;
           break;
         case "about":
-          pageContent = <AboutPage />;
+          pageContent = <AboutPage language={language} />;
           break;
         case "franchise":
-          pageContent = <FranchisePage />;
+          pageContent = <FranchisePage language={language} />;
           break;
         case "order":
           pageContent = (
-            <OrderPage items={menuItems} onSubmitOrder={handleSubmitOrder} />
+            <OrderPage items={menuItems} onSubmitOrder={handleSubmitOrder} language={language} />
           );
           break;
         case "contact":
-          pageContent = <ContactPage />;
+          pageContent = <ContactPage language={language} />;
           break;
         case "admin":
           pageContent = (
@@ -1270,11 +1341,12 @@
               items={menuItems}
               orders={orders}
               onAddItem={handleAddItem}
+              language={language}
             />
           );
           break;
         default:
-          pageContent = <HomePage goToMenu={goToMenu} goToOrder={goToOrder} />;
+          pageContent = <HomePage goToMenu={goToMenu} goToOrder={goToOrder} language={language} />;
       }
 
       return (
@@ -1284,19 +1356,20 @@
             setActivePage={setActivePage}
             cartCount={cartCount}
             goToOrder={goToOrder}
+            language={language}
+            setLanguage={setLanguage}
           />
           {activePage === "home" && (
-            <HomePage goToMenu={goToMenu} goToOrder={goToOrder} />
+            <HomePage goToMenu={goToMenu} goToOrder={goToOrder} language={language} />
           )}
           {activePage !== "home" && pageContent}
           <footer>
             <div className="footer-inner">
               <div>
-                © {new Date().getFullYear()} Radhika Sweets. All rights reserved.
+                © {new Date().getFullYear()} Radhika Sweets. {t.footerCopyright}
               </div>
               <div>
-                Made with ❤️ &amp; pure desi ghee | Follow us on{" "}
-                <a href="#">Instagram</a> &amp; <a href="#">Facebook</a>
+                {t.footerMade}
               </div>
             </div>
           </footer>
